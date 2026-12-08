@@ -45,7 +45,9 @@ def fetch_days():
         else:
             m = re.match(r"(\d+)", text)
             count = int(m.group(1)) if m else 0
-        days.append({"date": date, "count": count})
+        raw_level = td.get("data-level")
+        level = max(0, min(4, int(raw_level))) if raw_level is not None and raw_level.isdigit() else 0
+        days.append({"date": date, "count": count, "level": level})
 
     days.sort(key=lambda d: d["date"])
     return days
